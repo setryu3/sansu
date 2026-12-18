@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大人の算数|ブラウザで解ける問題</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#7a4a24;--paper:#fdfdfb;--ink:#232323;--blue:#1f5fc8;--line:#c9d6ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Klee One",system-ui,sans-serif;padding:16px}
+.paper{max-width:720px;margin:0 auto;background:var(--paper);border-radius:6px;padding:22px clamp(14px,4vw,40px);box-shadow:0 6px 24px #0005}
+.head{display:flex;align-items:center;gap:14px;border-bottom:3px double var(--blue);padding-bottom:10px}
+.badge{background:var(--blue);color:#fff;font-size:26px;border-radius:40% 40% 46% 46%;padding:6px 16px}
+h1{font-size:clamp(20px,5vw,28px);margin:0;line-height:1.2}
+.lead{margin:14px 0 6px;font-size:15px}
+ul{list-style:none;margin:10px 0 0;padding:0}
+li a{display:flex;gap:12px;align-items:center;padding:14px 4px;border-bottom:1px dashed var(--line);color:inherit;text-decoration:none}
+li a:hover{background:#1f5fc80d}
+.no{border:2px solid var(--blue);color:var(--blue);min-width:62px;text-align:center;font-size:15px;flex:none}
+.t{flex:1}
+.go{color:var(--blue)}
+footer{margin-top:18px;font-size:13px;color:#777;text-align:right}
+footer a{color:var(--blue)}
+</style>
+</head>
+<body>
+<main class="paper">
+<header class="head"><div class="badge">算数</div><h1>大人の算数</h1></header>
+<p class="lead">ブラウザで解ける問題の一覧です。</p>
+<ul id="list"></ul>
+<footer>毎日17時に新しい問題を投稿中 <a href="https://x.com/se_tryu3">@se_tryu3</a></footer>
+</main>
+<script>
+// 問題を追加するときは、ここに1行足すだけ(新しいものを上に)
+const PROBLEMS=[
+  ["no024","No.024","素数カードパズル"],
+];
+document.getElementById('list').innerHTML=PROBLEMS.map(([dir,no,title])=>
+  `<li><a href="${dir}/"><span class="no">${no}</span><span class="t">${title}</span><span class="go">›</span></a></li>`).join('');
+</script>
+</body>
+</html>
