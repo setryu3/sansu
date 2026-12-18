@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>素数カードパズル</title>
+<meta name="claude:search" content="3から9のカードを1枚ずつ使い、小さい順に並んだ素数を4つ作る算数パズル。カードをタップして□に入れると、それぞれの数が素数かどうかがすぐに分かり、全部正しくそろうとA・B・Cのカードの文字が読める。テスト用紙のような青と白の見た目。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Kurenaido&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#7a4a24,#2a1a0e);--paper:light-dark(#fdfdfb,#1d2026);--ink:light-dark(#232323,#e9e9e6);--blue:light-dark(#1f5fc8,#7fb0ff);--red:light-dark(#d81f2a,#ff6b72);--card:light-dark(#fffdf3,#2b2f38);--line:light-dark(#c9d6ee,#3a4458)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Klee One",system-ui,sans-serif;overflow-x:clip;padding:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.paper{max-width:720px;margin:0 auto;background:var(--paper);border-radius:6px;padding:22px clamp(14px,4vw,40px) 18px;box-shadow:0 6px 24px #0005}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="paper">
+<a href="../" style="display:inline-block;margin-bottom:10px;color:var(--blue);font-size:15px;text-decoration:none">← 問題の一覧へ</a>
+
+<style>
+.head{display:flex;align-items:center;gap:14px;border-bottom:3px double var(--blue);padding-bottom:10px}
+.badge{background:var(--blue);color:#fff;font-weight:600;font-size:26px;border-radius:40% 40% 46% 46%;padding:6px 16px}
+.head h1{font-size:clamp(20px,5vw,28px);margin:0;flex:1;line-height:1.2}
+.score{border:2px solid var(--blue);width:76px;text-align:center}
+.score b{display:block;background:color-mix(in srgb,var(--blue) 20%,transparent);color:var(--blue);font-size:13px}
+.score span{display:block;height:44px;font:40px/44px "Zen Kurenaido";color:var(--red)}
+.q{display:flex;gap:12px;margin:18px 0 6px}
+.q .n{border:2px solid var(--blue);color:var(--blue);font-weight:600;width:38px;height:38px;display:grid;place-items:center;flex:none;font-size:22px}
+.q p{margin:0}
+</style>
+<header class="head">
+  <div class="badge">算数</div>
+  <h1>素数カードパズル</h1>
+  <div class="score"><b>点数</b><span id="score"></span></div>
+</header>
+<div class="q"><div class="n">1</div><p>3〜9のカードを1枚ずつ□に入れて、小さい順に並んだ素数を4つ作りなさい。A、B、Cに入れたカードの文字を、順に読みなさい。</p></div>
+
+<style>
+.hand{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:16px 0 4px}
+.card{position:relative;aspect-ratio:4/5;border:2px solid var(--ink);border-radius:10px;background:var(--card);font-size:clamp(20px,6vw,46px);line-height:1;padding:0 0 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 3px 6px #0003;transition:transform .12s}
+.card b{font-weight:inherit;margin-top:6%}.card i{align-self:flex-end;margin-right:12%;font:normal clamp(10px,2.8vw,18px)/1 "Klee One";color:var(--blue)}
+.card.sel{transform:translateY(-8px);border-color:var(--blue);box-shadow:0 0 0 3px var(--blue)}
+.card.used{opacity:.25;box-shadow:none}
+.tip{font-size:14px;color:color-mix(in srgb,var(--ink) 65%,transparent);margin:6px 0 0}
+</style>
+<div class="hand" id="hand"></div>
+<p class="tip">カードをタップしてから□をタップすると入ります。□をタップすると外せます。</p>
+
+<style>
+.board{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;margin:18px 0}
+.rows{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:10px;row-gap:2px}
+.row{display:flex;gap:6px;align-items:center;justify-self:center}
+.lt{justify-self:center;font-size:26px;line-height:1;transform:rotate(90deg);padding:2px 0}
+.slot{position:relative;width:clamp(52px,14vw,68px);aspect-ratio:1;border:2.5px solid var(--ink);background:var(--paper);font-size:clamp(28px,8vw,40px);display:grid;place-items:center}
+.slot small{position:absolute;right:4px;bottom:0;font-size:14px}
+.slot.ready{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--paper))}
+.mark{width:120px;font:22px "Zen Kurenaido";color:var(--red)}
+.side{border-left:2.5px solid var(--ink);border-radius:0 0 0 0;padding-left:16px;align-self:stretch;display:flex;align-items:center}
+</style>
+<div class="board">
+  <div class="rows" id="rows"></div>
+  <div class="side">すべて素数</div>
+</div>
+
+<style>
+.ans{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:2px solid var(--blue);border-radius:12px;padding:10px 14px;min-height:72px}
+.ans b{color:var(--blue);font-size:15px}
+.ans output{font:34px "Zen Kurenaido";letter-spacing:.15em;flex:1}
+.msg{font:20px/1.5 "Zen Kurenaido";color:var(--red);min-height:1.5em;margin:10px 4px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.tools button{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--blue);background:var(--paper);color:var(--blue)}
+.foot{display:flex;justify-content:space-between;border-top:1.5px solid var(--blue);margin-top:18px;padding-top:6px;font-size:13px;color:var(--blue)}
+</style>
+<div class="ans"><b>答え</b><output id="out"></output></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="tools"><button id="undo">ひとつ戻す</button><button id="reset">最初から</button></div>
+<div class="foot"><span>大人の算数 No.024 @se_tryu3</span><span>※創作問題です</span></div>
+</main>
+
+<script>
+{
+const CARDS=[[3,'よ'],[4,'ま'],[5,'そ'],[6,'す'],[7,'か'],[8,'い'],[9,'う']];
+const KANA=Object.fromEntries(CARDS);
+const LAYOUT=[[ 'A'],['',''],['B',''],['','C']];
+const slots=LAYOUT.flat(); // 7 slots
+let place=Array(7).fill(null), sel=null, hist=[];
+const isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+const $=id=>document.getElementById(id);
+function rowNums(){let i=0;return LAYOUT.map(r=>{const v=r.map(()=>place[i++]);return v.includes(null)?null:Number(v.join(''))})}
+function render(){
+  $('hand').innerHTML=CARDS.map(([n,k])=>`<button class="card${place.includes(n)?' used':''}${sel===n?' sel':''}" data-n="${n}" aria-label="${n}のカード(${k})"><b>${n}</b><i>${k}</i></button>`).join('');
+  let i=0;const nums=rowNums();
+  $('rows').innerHTML=LAYOUT.map((r,ri)=>{
+    const cells=r.map(lab=>{const j=i++;const v=place[j];return `<button class="slot${sel!==null&&v===null?' ready':''}" data-s="${j}" aria-label="${lab||''}の□">${v??''}${lab?`<small>${lab}</small>`:''}</button>`}).join('');
+    const n=nums[ri];const m=n===null?'':(isP(n)?'○ 素数':(n===57?'× 57=3×19':'× 素数じゃない'));
+    return (ri?'<div class="lt">&lt;</div><span></span>':'')+`<div class="row">${cells}</div><span class="mark">${m}</span>`;
+  }).join('');
+  const full=!place.includes(null);
+  const A=place[0],B=place[3],C=place[6];
+  $('out').textContent=[A,B,C].map(v=>v==null?'?':KANA[v]).join('');
+  let msg='',score='';
+  if(full){
+    const asc=nums.every((v,j)=>!j||nums[j-1]<v), allP=nums.every(isP);
+    if(allP&&asc){msg='大正解! 5 < 43 < 67 < 89 で、答えは「そすう」です。';score='100'}
+    else if(nums.includes(57)){msg='57は 3×19 なので、素数ではありません。';score='0'}
+    else if(!allP){msg='素数でない数がまざっています。';score='0'}
+    else{msg='小さい順に並んでいません。';score='0'}
+  }
+  $('msg').textContent=msg;$('score').textContent=score;
+}
+function snap(){hist.push(place.slice())}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.card'),s=e.target.closest('.slot');
+  if(c){const n=+c.dataset.n;if(place.includes(n)){snap();place[place.indexOf(n)]=null;sel=n}else sel=sel===n?null:n;render();return}
+  if(s){const j=+s.dataset.s;
+    if(sel!==null){snap();place[j]=sel;sel=null}
+    else if(place[j]!==null){snap();place[j]=null}
+    render()}
+});
+$('undo').onclick=()=>{if(hist.length){place=hist.pop();sel=null;render()}};
+$('reset').onclick=()=>{snap();place=Array(7).fill(null);sel=null;render()};
+const st=window.claude?.hot;
+const boot=d=>{if(Array.isArray(d?.place)&&d.place.length===7)place=d.place;render()};
+st?.snapshot?.(()=>({place}));
+st?.ready?st.ready(boot):boot(st?.data??{});
+}
+</script>
+</body>
+</html>
