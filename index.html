@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ブラウザでそのまま解ける算数パズル・謎解きの問題集です。">
+<meta property="og:type" content="website">
 <meta property="og:title" content="大人の算数|タップして解ける問題集">
 <meta property="og:description" content="ブラウザでそのまま解ける算数パズル・謎解きの問題集です。">
+<meta property="og:url" content="https://setryu3.github.io/sansu/">
 <meta property="og:image" content="https://setryu3.github.io/sansu/ogp_top.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@se_tryu3">
+
 <title>大人の算数|ブラウザで解ける問題</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&display=swap" rel="stylesheet">
@@ -39,6 +44,7 @@ footer a{color:var(--blue)}
 <script>
 // 問題を追加するときは、ここに1行足すだけ(新しいものを上に)
 const PROBLEMS=[
+  ["no025","No.025","斜線部分の面積は?"],
   ["no024","No.024","素数カードパズル"],
 ];
 document.getElementById('list').innerHTML=PROBLEMS.map(([dir,no,title])=>

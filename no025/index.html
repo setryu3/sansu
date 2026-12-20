@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No.025 斜線部分の面積は?|大人の算数</title>
+<meta name="description" content="4つの直角三角形に囲まれた、斜線部分の面積は何cm²?答えを入力して答え合わせできます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="No.025 斜線部分の面積は?|大人の算数">
+<meta property="og:description" content="答えを入力して答え合わせ。正解したらクリアをポストしよう。">
+<meta property="og:url" content="https://setryu3.github.io/sansu/no025/">
+<meta property="og:image" content="https://setryu3.github.io/sansu/no025/ogp_no025.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@se_tryu3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Kurenaido&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#7a4a24;--paper:#fdfdfb;--ink:#232323;--blue:#1f5fc8;--red:#e0262f;--line:#c9d6ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Klee One",system-ui,sans-serif;padding:14px}
+.paper{max-width:720px;margin:0 auto;background:var(--paper);border-radius:6px;padding:18px clamp(12px,4vw,36px) 26px;box-shadow:0 6px 24px #0005}
+.back{display:inline-block;color:var(--blue);font-size:15px;text-decoration:none;margin-bottom:8px}
+.head{display:flex;align-items:center;gap:12px;border-bottom:3px double var(--blue);padding-bottom:8px;margin-bottom:12px}
+.badge{background:var(--blue);color:#fff;font-size:22px;border-radius:40% 40% 46% 46%;padding:4px 14px;flex:none}
+h1{font-size:clamp(18px,4.8vw,24px);margin:0;line-height:1.3}
+.fig{width:100%;height:auto;display:block;border-radius:4px;border:1px solid #e4e4e0}
+.ans{margin-top:18px;border:3px solid var(--blue);border-radius:16px;padding:14px 14px 16px}
+.ans label{color:var(--blue);font-size:18px;display:block;margin-bottom:8px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row input{flex:1 1 140px;min-width:0;font:600 26px "Klee One",sans-serif;padding:8px 12px;border:2px solid #bbb;border-radius:10px;background:#fff;color:var(--ink)}
+.row input:focus{outline:none;border-color:var(--blue)}
+.unit{font-size:22px}
+.btn{font:600 18px "Klee One",sans-serif;border:0;border-radius:999px;padding:11px 22px;cursor:pointer;color:#fff;background:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:active{transform:translateY(1px)}
+.btn.x{background:#111}
+.btn.sub{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+#result{margin-top:14px;min-height:10px}
+.ng{font-family:"Zen Kurenaido",sans-serif;color:var(--red);font-size:22px;line-height:1.5}
+.ok{text-align:center;padding:6px 0 2px}
+.stamp{display:inline-flex;align-items:center;justify-content:center;width:128px;height:128px;border:5px solid var(--red);border-radius:50%;color:var(--red);font:42px "Zen Kurenaido",sans-serif;transform:rotate(-10deg);margin:4px 0 6px;animation:pop .45s ease-out}
+@keyframes pop{0%{transform:rotate(-10deg) scale(1.8);opacity:0}100%{transform:rotate(-10deg) scale(1);opacity:1}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.oktext{font-size:20px;margin:4px 0 12px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.note{font-size:13px;color:#777;margin-top:14px}
+footer{margin-top:16px;font-size:13px;color:#777;text-align:right}
+footer a{color:var(--blue)}
+</style>
+</head>
+<body>
+<main class="paper">
+<a class="back" href="../">← 問題の一覧へ</a>
+<header class="head"><div class="badge">算数</div><h1>大人の算数 No.025</h1></header>
+<img class="fig" src="problem.jpg" alt="下の図で、斜線部分の面積は何cm²ですか。1辺90cmの正方形の各辺を44cmと46cmに分けた図" width="900" height="1124">
+<form class="ans" id="form" autocomplete="off">
+  <label for="a">答え</label>
+  <div class="row">
+    <input id="a" inputmode="numeric" placeholder="数字を入力" aria-label="答え(cm²)">
+    <span class="unit">cm²</span>
+    <button class="btn" type="submit">答え合わせ</button>
+  </div>
+  <div id="result" aria-live="polite"></div>
+</form>
+<p class="note">※数字だけを入力してください(全角でもOK)。</p>
+<footer>毎日17時に問題を投稿中 <a href="https://x.com/se_tryu3">@se_tryu3</a></footer>
+</main>
+<script>
+// ===== この問題の設定(問題ごとにここだけ書きかえる) =====
+const CFG={
+  id:'no025',
+  title:'大人の算数 No.025',
+  pageUrl:'https://setryu3.github.io/sansu/no025/',
+  postUrl:'https://x.com/se_tryu3/status/2134559440292520074', // 元の投稿(クリアポストで引用になる)
+  hash:'tasav6un6h',        // 正解のハッシュ
+  traps:{}
+};
+// =========================================================
+const cyrb53=(str,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);};
+const norm=s=>s.normalize('NFKC').replace(/[\s,、]/g,'').replace(/(cm2|cm²|平方センチメートル|平方センチ|㎠)$/i,'');
+const key='otona-sansu:'+CFG.id+':';
+const $=id=>document.getElementById(id);
+let tries=0;
+function clearHtml(){
+  const text=`『${CFG.title}』を正解した❗️ #大人の算数`;
+  const href='https://x.com/intent/post?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(CFG.postUrl);
+  return `<div class="ok"><div class="stamp">正解</div>
+    <div class="oktext">おめでとうございます！<br>100点です。</div>
+    <div class="btns"><a class="btn x" href="${href}" target="_blank" rel="noopener">𝕏 クリアをポストする</a>
+    <a class="btn sub" href="../">ほかの問題へ</a></div></div>`;
+}
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=norm($('a').value);
+  const r=$('result');
+  if(!v){r.innerHTML='<div class="ng">答えを入力してね。</div>';return;}
+  const h=cyrb53(key+v);
+  if(h===CFG.hash){
+    r.innerHTML=clearHtml();
+    try{localStorage.setItem('cleared:'+CFG.id,'1')}catch(_){}
+    return;
+  }
+  tries++;
+  const msg=CFG.traps[h]||'ちがうみたい…。もう一度考えてみよう。';
+  r.innerHTML=`<div class="ng">${msg}</div>`;
+  const f=$('a'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+});
+</script>
+</body>
+</html>
